@@ -39,10 +39,10 @@ public class CourierLoginTests {
     @DisplayName("Негативный тест Логин курьера с login = null")
     @Description("Возвращается код 400 и сообщение об ошибке \"Недостаточно данных для входа\"")
     public void testCourierCanNotLogInWithoutLogin () {
-        // создаем тестового курьера с login = null"
+        // создаем тестового курьера с login = null
         courierData  = CourierData.getCourierWithoutLogin();
         response = courierAPI.create(courierData);
-        // проверка Логин курьера с login = null"
+        // проверка Логин курьера с login = null
         response = courierAPI.login(courierData);
         response.then().assertThat().body("message", equalTo("Недостаточно данных для входа"))
                 .and()
@@ -54,10 +54,10 @@ public class CourierLoginTests {
     @Description("Возвращается код 400 и сообщение об ошибке \"Недостаточно данных для входа\"")
     public void testCourierCanNotLogInWithoutPassword () {
         try {
-            // создаем тестового курьера с password = null"
+            // создаем тестового курьера с password = null
             courierData  = CourierData.getCourierWithoutPassword();
             response = courierAPI.create(courierData);
-            // проверка Логин курьера с login = null"
+            // проверка Логин курьера с login = null
             response = courierAPI.login(courierData);
             response.then().assertThat().body("message", equalTo("Недостаточно данных для входа"))
                     .and()
