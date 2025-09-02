@@ -4,6 +4,7 @@ import io.restassured.response.Response;
 import static io.restassured.RestAssured.given;
 public class CourierAPI {
 
+    // создание
     public Response create(CourierData courierData) {
         return given()
                 .header("Content-Type", "application/json")
@@ -12,6 +13,7 @@ public class CourierAPI {
                 .post(Config.HANDLE_CREATING_COURIER);
     }
 
+    // логин
     public Response login(CourierData courierData) {
         return given()
                 .header("Content-Type", "application/json")
@@ -20,6 +22,7 @@ public class CourierAPI {
                 .post(Config.HANDLE_LOGIN_COURIER);
     }
 
+    // удаление
     public void delete(String courierId) {
         given()
                 .header("Content-Type", "application/json")
