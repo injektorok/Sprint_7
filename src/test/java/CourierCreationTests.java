@@ -28,8 +28,6 @@ public class CourierCreationTests {
         response.then().assertThat().body("ok", equalTo(true))
                 .and()
                 .statusCode(201);
-        // после теста приводим БД курьеров в исходное состояние
-        courierAPI.clean(courierData);
     }
 
     @Test
@@ -43,8 +41,6 @@ public class CourierCreationTests {
         response.then().assertThat().body("message", equalTo("Этот логин уже используется. Попробуйте другой."))
                 .and()
                 .statusCode(409);
-        // после теста приводим БД курьеров в исходное состояние
-        courierAPI.clean(courierData);
     }
 
     @Test

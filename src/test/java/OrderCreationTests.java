@@ -17,23 +17,23 @@ import static org.junit.Assert.assertEquals;
 
 @RunWith(Parameterized.class)
 public class OrderCreationTests {
+
     private Order order;
     private final OrderAPI orderAPI = new OrderAPI();
     private final Gson gson = new Gson();
     private final List<String> checkedColor;
-    private final int expectedCode;
-    public OrderCreationTests (List<String> checkedColor, int expectedCode) {
+
+    public OrderCreationTests (List<String> checkedColor) {
         this.checkedColor = checkedColor;
-        this.expectedCode = expectedCode;
     }
 
     @Parameterized.Parameters
     public static Object[][] getTestData() {
         return new Object[][]{
-                {List.of("BLACK"), 201},
-                {List.of("GREY"), 201},
-                {List.of("BLACK", "GREY"), 201},
-                {List.of(), 201}
+                {List.of("BLACK")},
+                {List.of("GREY")},
+                {List.of("BLACK", "GREY")},
+                {List.of()}
         };
     }
 
@@ -50,7 +50,7 @@ public class OrderCreationTests {
     }
 
     @Test
-    public void CreatingOrderAndReturnTrack() {
+    public void creatingOrderAndReturnTrack() {
         // присваиваем полю Цвет значение из массива данных для параметризации
         order.setColor(checkedColor);
         // создаем заказ
@@ -58,7 +58,7 @@ public class OrderCreationTests {
         // проверяем, что заказ создался
         response.then().assertThat().body("track", notNullValue());
         // сравниваем ОР и ФР по статус-коду ответа
-        assertEquals(expectedCode, response.then().extract().statusCode());
+        assertEquals(201, response.then().extract().statusCode());
         // после теста приводим БД заказов в исходное состояние
         orderAPI.clean(response);
     }

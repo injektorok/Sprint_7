@@ -39,4 +39,5 @@ public class ListOfOrder {
     public void setAvailableStations(List<AvailableStation> availableStations) {
         this.availableStations = availableStations;
     }
+
 }

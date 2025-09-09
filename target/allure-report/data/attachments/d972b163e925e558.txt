@@ -1,0 +1,20 @@
+-------------------------------------------------------------------------------
+Test set: CourierCreationTests
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 7.528 s <<< FAILURE! - in CourierCreationTests
+testCanNotCreateTwoIdenticalCouriers(CourierCreationTests)  Time elapsed: 5.428 s  <<< ERROR!
+java.lang.IllegalArgumentException: parameterValue cannot be null
+	at CourierCreationTests.cleanUp(CourierCreationTests.java:19)
+
+testCanNotCreateCourierWithoutLogin(CourierCreationTests)  Time elapsed: 0.306 s  <<< ERROR!
+java.lang.IllegalArgumentException: parameterValue cannot be null
+	at CourierCreationTests.cleanUp(CourierCreationTests.java:19)
+
+testCanNotCreateCourierWithoutPassword(CourierCreationTests)  Time elapsed: 0.215 s  <<< ERROR!
+java.lang.IllegalArgumentException: parameterValue cannot be null
+	at CourierCreationTests.cleanUp(CourierCreationTests.java:19)
+
+testCanCreateCourierWithCorrectParameters(CourierCreationTests)  Time elapsed: 1.4 s  <<< ERROR!
+java.lang.IllegalArgumentException: parameterValue cannot be null
+	at CourierCreationTests.cleanUp(CourierCreationTests.java:19)
+

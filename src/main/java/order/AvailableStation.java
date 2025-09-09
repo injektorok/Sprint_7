@@ -37,4 +37,5 @@ public class AvailableStation {
     public void setColor(String color) {
         this.color = color;
     }
+
 }

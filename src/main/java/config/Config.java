@@ -17,4 +17,5 @@ public class Config {
 
     // ручка для отмены заказа
     public static String HANDLE_ORDER_CANCELLATION = "/api/v1/orders/cancel";
+
 }

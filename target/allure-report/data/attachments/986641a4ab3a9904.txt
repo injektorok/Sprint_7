@@ -1,0 +1,20 @@
+-------------------------------------------------------------------------------
+Test set: CourierLoginTests
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 2.856 s <<< FAILURE! - in CourierLoginTests
+testCourierCanNotLogInWithoutPassword(CourierLoginTests)  Time elapsed: 0.557 s  <<< ERROR!
+java.lang.IllegalArgumentException: parameterValue cannot be null
+	at CourierLoginTests.cleanUp(CourierLoginTests.java:19)
+
+testCourierCanNotLogInIfNonExistentLoginPasswordPair(CourierLoginTests)  Time elapsed: 0.482 s  <<< ERROR!
+java.lang.IllegalArgumentException: parameterValue cannot be null
+	at CourierLoginTests.cleanUp(CourierLoginTests.java:19)
+
+testCourierCanLogInAndReturnIdWithCorrectParameters(CourierLoginTests)  Time elapsed: 1.185 s  <<< ERROR!
+java.lang.IllegalArgumentException: parameterValue cannot be null
+	at CourierLoginTests.cleanUp(CourierLoginTests.java:19)
+
+testCourierCanNotLogInWithoutLogin(CourierLoginTests)  Time elapsed: 0.624 s  <<< ERROR!
+java.lang.IllegalArgumentException: parameterValue cannot be null
+	at CourierLoginTests.cleanUp(CourierLoginTests.java:19)
+

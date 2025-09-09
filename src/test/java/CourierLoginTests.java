@@ -14,11 +14,6 @@ public class CourierLoginTests {
     private Response response;
     private String id;
 
-    @After
-    @DisplayName("Удаление курьера")
-    @Description("Удаляет тестовые данные, если кейсы упали")
-    public void cleanUp() {courierAPI.delete(id);}
-
     @Test
     @DisplayName("Тест Логин курьера с корректными параметрами")
     @Description("Создается ID курьера и возвращается код 200. Далее приводим базу курьеров в исходное состояние, удалив курьера")
@@ -31,8 +26,6 @@ public class CourierLoginTests {
         response.then().assertThat().statusCode(200)
                 .and()
                 .body("id", notNullValue());
-        // после теста приводим БД курьеров в исходное состояние
-        courierAPI.clean(courierData);
     }
 
     @Test
@@ -83,4 +76,10 @@ public class CourierLoginTests {
                 .and()
                 .statusCode(404);
     }
+
+    @After
+    @DisplayName("Удаление курьера")
+    @Description("Удаляет тестовые данные, если кейсы упали")
+    public void cleanUp() {courierAPI.delete(id);}
+
 }

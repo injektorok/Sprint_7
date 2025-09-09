@@ -1,11 +1,13 @@
 package courier;
 import org.apache.commons.lang3.RandomStringUtils;
+
 public class CourierData {
 
     // рандомное создание данных курьера
     private String login;
     private String password;
     private String firstName;
+
     public CourierData(String login, String password, String firstName) {
         this.login = login;
         this.password = password;
@@ -62,4 +64,5 @@ public class CourierData {
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
+
 }
