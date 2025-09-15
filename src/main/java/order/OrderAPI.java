@@ -1,10 +1,13 @@
 package order;
 
 import config.Config;
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import static io.restassured.RestAssured.given;
 
 public class OrderAPI {
+
+    @Step
     public Response create(Order order) {
         return given()
                 .header("Content-type", "application/json")
@@ -14,6 +17,7 @@ public class OrderAPI {
                 .post(Config.HANDLE_ORDER_CREATE);
     }
 
+    @Step
     public void clean(Response response) {
         // получаем track заказа для последующего его удаления из базы
         OrderTrack orderTrack = response.body().as(OrderTrack.class);
@@ -28,5 +32,4 @@ public class OrderAPI {
             System.out.println("Примечание: созданный заказ " + orderTrack.getTrack() + " не отменился");
         }
     }
-
 }

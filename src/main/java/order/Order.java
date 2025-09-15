@@ -37,6 +37,12 @@ public class Order {
         this.status = status;
     }
 
+    public Order(String firstName, String lastName, String address) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.address = address;
+    }
+
     public Order() {
     }
 

@@ -4,14 +4,14 @@ import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import order.Order;
 import order.OrderAPI;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.Reader;
+
 import java.util.List;
+
 import static org.hamcrest.Matchers.notNullValue;
 import static org.junit.Assert.assertEquals;
 
@@ -20,10 +20,9 @@ public class OrderCreationTests {
 
     private Order order;
     private final OrderAPI orderAPI = new OrderAPI();
-    private final Gson gson = new Gson();
     private final List<String> checkedColor;
 
-    public OrderCreationTests (List<String> checkedColor) {
+    public OrderCreationTests(List<String> checkedColor) {
         this.checkedColor = checkedColor;
     }
 
@@ -39,14 +38,12 @@ public class OrderCreationTests {
 
     @Before
     public void setUp() {
-        // извлекаем из JSON-файла начальные тестовые данные и сериализуем в класс Order
+        // проставляем начальные тестовые данные и сериализуем в класс Order
         RestAssured.baseURI = Config.BASE_URL;
-        try {
-            Reader reader = new FileReader("src/test/resources/OrderData.json");
-            order = gson.fromJson(reader, Order.class);
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
+        this.order = new Order
+                (RandomStringUtils.randomAlphanumeric(4),
+                        RandomStringUtils.randomAlphanumeric(4),
+                        RandomStringUtils.randomAlphanumeric(15));
     }
 
     @Test

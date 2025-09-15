@@ -4,6 +4,7 @@ import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
@@ -14,18 +15,26 @@ public class CourierLoginTests {
     private Response response;
     private String id;
 
-    @Test
-    @DisplayName("Тест Логин курьера с корректными параметрами")
-    @Description("Создается ID курьера и возвращается код 200. Далее приводим базу курьеров в исходное состояние, удалив курьера")
-    public void testCourierCanLogInAndReturnIdWithCorrectParameters () {
-        // создаем тестового курьера (рандомно)
+    @Before
+    @DisplayName("Создание тестового курьера")
+    @Description("Создаёт тестового курьера с правильным набором полей")
+    public void createCourier() {
         courierData  = CourierData.getCourierCorrect();
         response = courierAPI.create(courierData);
+    }
+
+    @Test
+    @DisplayName("Тест Логин курьера с корректными параметрами")
+    @Description("Создаётся ID курьера и возвращается код 200. Далее приводим базу курьеров в исходное состояние, удалив курьера")
+    public void testCourierCanLogInAndReturnIdWithCorrectParameters () {
         // проверка Логин курьера с корректными параметрами
         response = courierAPI.login(courierData);
         response.then().assertThat().statusCode(200)
                 .and()
                 .body("id", notNullValue());
+
+        // проброс id созданного курьера
+        this.id = response.jsonPath().getString("id");
     }
 
     @Test
@@ -65,9 +74,6 @@ public class CourierLoginTests {
     @DisplayName("Негативный тест Логин курьера с несуществующей парой логин-пароль")
     @Description("Возвращается код 404 и сообщение об ошибке \"Учетная запись не найдена\"")
     public void testCourierCanNotLogInIfNonExistentLoginPasswordPair () {
-        // создаем тестового курьера (рандомно)
-        courierData  = CourierData.getCourierCorrect();
-        response = courierAPI.create(courierData);
         // меняем пароль, чтобы сделать несуществующую пару логин-пароль
         courierData.setPassword(courierData.getPassword() + "ERROR");
         // проверка Логин курьера с несуществующей парой логин-пароль
@@ -79,7 +85,9 @@ public class CourierLoginTests {
 
     @After
     @DisplayName("Удаление курьера")
-    @Description("Удаляет тестовые данные, если кейсы упали")
-    public void cleanUp() {courierAPI.delete(id);}
-
+    @Description("Удаляет тестовые данные, если они были созданы")
+    public void cleanUp() {
+        if (id != null)
+            courierAPI.delete(id);
+    }
 }

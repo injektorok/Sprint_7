@@ -3,7 +3,6 @@ import courier.CourierData;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
-import org.junit.After;
 import org.junit.Test;
 import static org.hamcrest.Matchers.equalTo;
 
@@ -12,16 +11,10 @@ public class CourierCreationTests {
     private CourierData courierData;
     private final CourierAPI courierAPI = new CourierAPI();
     private Response response;
-    private String id;
-
-    @After
-    @DisplayName("Удаление курьера")
-    @Description("Удаляет тестовые данные, если кейсы упали")
-    public void cleanUp() {courierAPI.delete(id);}
 
     @Test
     @DisplayName("Тест Создание курьера с корректными параметрами")
-    @Description("Логин и пароль курьера помещаются в таблицу Couriers в БД. Возвращается код 200. Далее приводим базу курьеров в исходное состояние, удалив курьера")
+    @Description("Логин и пароль курьера помещаются в таблицу Couriers в БД. Возвращается код 201. Далее приводим базу курьеров в исходное состояние, удалив курьера")
     public void testCanCreateCourierWithCorrectParameters() {
         courierData = CourierData.getCourierCorrect();
         response = courierAPI.create(courierData);
