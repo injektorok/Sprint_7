@@ -49,6 +49,9 @@ public class CourierLoginTests {
         response.then().assertThat().body("message", equalTo("Недостаточно данных для входа"))
                 .and()
                 .statusCode(400);
+
+        // проброс id созданного курьера
+        this.id = response.jsonPath().getString("id");
     }
 
     @Test
@@ -64,6 +67,10 @@ public class CourierLoginTests {
             response.then().assertThat().body("message", equalTo("Недостаточно данных для входа"))
                     .and()
                     .statusCode(400);
+
+            // проброс id созданного курьера
+            this.id = response.jsonPath().getString("id");
+
         } catch (RuntimeException exception) {
             System.out.println("ФР: Время ожидания ответа превышено при запросе Логин курьера без пароля");
             System.out.println("ОР: код ответа 400. Сообщение об ошибке \"Недостаточно данных для входа\"");
@@ -81,6 +88,9 @@ public class CourierLoginTests {
         response.then().assertThat().body("message", equalTo("Учетная запись не найдена"))
                 .and()
                 .statusCode(404);
+
+        // проброс id созданного курьера
+        this.id = response.jsonPath().getString("id");
     }
 
     @After

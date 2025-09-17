@@ -3,6 +3,7 @@ import courier.CourierData;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
+import org.junit.After;
 import org.junit.Test;
 import static org.hamcrest.Matchers.equalTo;
 
@@ -11,6 +12,18 @@ public class CourierCreationTests {
     private CourierData courierData;
     private final CourierAPI courierAPI = new CourierAPI();
     private Response response;
+
+    // добавлена зачистка данных курьера в случае, если
+    // параметры для входа создавались и логин и пароль - не пустые
+    // без пароля и логина не создаётся курьер и не рождается id
+    // по созданному id далее производится удаление курьера
+    @After
+    @DisplayName("Удаление курьера")
+    @Description("Удаляет тестовые данные, если они были созданы")
+    public void cleanUp() {
+        if (courierData != null && !(courierData.getLogin().equals("")) && !(courierData.getPassword().equals("")))
+            courierAPI.clean(courierData);
+    }
 
     @Test
     @DisplayName("Тест Создание курьера с корректными параметрами")
