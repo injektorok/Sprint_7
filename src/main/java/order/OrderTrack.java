@@ -7,12 +7,16 @@ public class OrderTrack {
     public OrderTrack(String track) {
         this.track = track;
     }
+
     public OrderTrack() {
     }
+
     public String getTrack() {
         return track;
     }
+
     public void setTrack(String track) {
         this.track = track;
     }
+
 }

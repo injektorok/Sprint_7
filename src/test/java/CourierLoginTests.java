@@ -4,6 +4,7 @@ import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
@@ -14,25 +15,26 @@ public class CourierLoginTests {
     private Response response;
     private String id;
 
-    @After
-    @DisplayName("Удаление курьера")
-    @Description("Удаляет тестовые данные, если кейсы упали")
-    public void cleanUp() {courierAPI.delete(id);}
+    @Before
+    @DisplayName("Создание тестового курьера")
+    @Description("Создаёт тестового курьера с правильным набором полей")
+    public void createCourier() {
+        courierData  = CourierData.getCourierCorrect();
+        response = courierAPI.create(courierData);
+    }
 
     @Test
     @DisplayName("Тест Логин курьера с корректными параметрами")
-    @Description("Создается ID курьера и возвращается код 200. Далее приводим базу курьеров в исходное состояние, удалив курьера")
+    @Description("Создаётся ID курьера и возвращается код 200. Далее приводим базу курьеров в исходное состояние, удалив курьера")
     public void testCourierCanLogInAndReturnIdWithCorrectParameters () {
-        // создаем тестового курьера (рандомно)
-        courierData  = CourierData.getCourierCorrect();
-        response = courierAPI.create(courierData);
         // проверка Логин курьера с корректными параметрами
         response = courierAPI.login(courierData);
         response.then().assertThat().statusCode(200)
                 .and()
                 .body("id", notNullValue());
-        // после теста приводим БД курьеров в исходное состояние
-        courierAPI.clean(courierData);
+
+        // проброс id созданного курьера
+        this.id = response.jsonPath().getString("id");
     }
 
     @Test
@@ -47,6 +49,9 @@ public class CourierLoginTests {
         response.then().assertThat().body("message", equalTo("Недостаточно данных для входа"))
                 .and()
                 .statusCode(400);
+
+        // проброс id созданного курьера
+        this.id = response.jsonPath().getString("id");
     }
 
     @Test
@@ -62,6 +67,10 @@ public class CourierLoginTests {
             response.then().assertThat().body("message", equalTo("Недостаточно данных для входа"))
                     .and()
                     .statusCode(400);
+
+            // проброс id созданного курьера
+            this.id = response.jsonPath().getString("id");
+
         } catch (RuntimeException exception) {
             System.out.println("ФР: Время ожидания ответа превышено при запросе Логин курьера без пароля");
             System.out.println("ОР: код ответа 400. Сообщение об ошибке \"Недостаточно данных для входа\"");
@@ -72,9 +81,6 @@ public class CourierLoginTests {
     @DisplayName("Негативный тест Логин курьера с несуществующей парой логин-пароль")
     @Description("Возвращается код 404 и сообщение об ошибке \"Учетная запись не найдена\"")
     public void testCourierCanNotLogInIfNonExistentLoginPasswordPair () {
-        // создаем тестового курьера (рандомно)
-        courierData  = CourierData.getCourierCorrect();
-        response = courierAPI.create(courierData);
         // меняем пароль, чтобы сделать несуществующую пару логин-пароль
         courierData.setPassword(courierData.getPassword() + "ERROR");
         // проверка Логин курьера с несуществующей парой логин-пароль
@@ -82,5 +88,16 @@ public class CourierLoginTests {
         response.then().assertThat().body("message", equalTo("Учетная запись не найдена"))
                 .and()
                 .statusCode(404);
+
+        // проброс id созданного курьера
+        this.id = response.jsonPath().getString("id");
+    }
+
+    @After
+    @DisplayName("Удаление курьера")
+    @Description("Удаляет тестовые данные, если они были созданы")
+    public void cleanUp() {
+        if (id != null)
+            courierAPI.delete(id);
     }
 }

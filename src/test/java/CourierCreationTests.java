@@ -12,24 +12,28 @@ public class CourierCreationTests {
     private CourierData courierData;
     private final CourierAPI courierAPI = new CourierAPI();
     private Response response;
-    private String id;
 
+    // добавлена зачистка данных курьера в случае, если
+    // параметры для входа создавались и логин и пароль - не пустые
+    // без пароля и логина не создаётся курьер и не рождается id
+    // по созданному id далее производится удаление курьера
     @After
     @DisplayName("Удаление курьера")
-    @Description("Удаляет тестовые данные, если кейсы упали")
-    public void cleanUp() {courierAPI.delete(id);}
+    @Description("Удаляет тестовые данные, если они были созданы")
+    public void cleanUp() {
+        if (courierData != null && !(courierData.getLogin().equals("")) && !(courierData.getPassword().equals("")))
+            courierAPI.clean(courierData);
+    }
 
     @Test
     @DisplayName("Тест Создание курьера с корректными параметрами")
-    @Description("Логин и пароль курьера помещаются в таблицу Couriers в БД. Возвращается код 200. Далее приводим базу курьеров в исходное состояние, удалив курьера")
+    @Description("Логин и пароль курьера помещаются в таблицу Couriers в БД. Возвращается код 201. Далее приводим базу курьеров в исходное состояние, удалив курьера")
     public void testCanCreateCourierWithCorrectParameters() {
         courierData = CourierData.getCourierCorrect();
         response = courierAPI.create(courierData);
         response.then().assertThat().body("ok", equalTo(true))
                 .and()
                 .statusCode(201);
-        // после теста приводим БД курьеров в исходное состояние
-        courierAPI.clean(courierData);
     }
 
     @Test
@@ -43,8 +47,6 @@ public class CourierCreationTests {
         response.then().assertThat().body("message", equalTo("Этот логин уже используется. Попробуйте другой."))
                 .and()
                 .statusCode(409);
-        // после теста приводим БД курьеров в исходное состояние
-        courierAPI.clean(courierData);
     }
 
     @Test

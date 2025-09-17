@@ -1,9 +1,13 @@
 package courier;
 import config.Config;
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import static io.restassured.RestAssured.given;
+
 public class CourierAPI {
 
+    // создание
+    @Step
     public Response create(CourierData courierData) {
         return given()
                 .header("Content-Type", "application/json")
@@ -12,6 +16,8 @@ public class CourierAPI {
                 .post(Config.HANDLE_CREATING_COURIER);
     }
 
+    // логин
+    @Step
     public Response login(CourierData courierData) {
         return given()
                 .header("Content-Type", "application/json")
@@ -20,6 +26,8 @@ public class CourierAPI {
                 .post(Config.HANDLE_LOGIN_COURIER);
     }
 
+    // удаление
+    @Step
     public void delete(String courierId) {
         given()
                 .header("Content-Type", "application/json")
@@ -33,6 +41,7 @@ public class CourierAPI {
     }
 
     // удаляем тестового курьера из БД. Для этого нужно сначала создать его ID, а затем по ID удалить курьера
+    @Step
     public void clean(CourierData courierData) {
         Response response = login(courierData);
         CourierID courierID = response.body().as(CourierID.class);
